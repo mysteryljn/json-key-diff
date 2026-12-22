@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare JSON arrays by ID and inspect nested field changes locally, even after records are reordered.">
+  <title>JSON Key Diff · Compare arrays by ID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap row">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#b2a3ff"/><path d="M14 8h-1q-3 0-3 3v4l-3 3 3 3v4q0 3 3 3h1M22 8h1q3 0 3 3v4l3 3-3 3v4q0 3-3 3h-1" stroke="#211948" fill="none" stroke-width="2.4"/><circle cx="18" cy="18" r="2.2" fill="#211948"/></svg>JSON Key Diff</div>
+    <div class="inline"><span class="secure">● &nbsp; Runs locally</span><button id="demo">Load example</button><button id="clear">Clear</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="row heading"><div><h1>Compare arrays by ID</h1><p>Ignore record order. See exactly which fields changed in each object.</p></div>
+    <button id="export" disabled>↓ &nbsp; Export JSON</button></div>
+    <section class="inputs" aria-label="Source JSON">
+      <div id="sideA" class="editor"><div class="row top">
+        <label for="a"><span class="dot"></span>Baseline</label>
+        <div class="inline"><span id="sizeA"></span><button id="openA">Open file</button><input hidden id="fileA" type="file" accept=".json,.txt,application/json"></div>
+      </div><textarea id="a" placeholder='[{"id": 1, "name": "Alpha"}]' spellcheck="false" wrap="off"></textarea></div>
+      <div id="sideB" class="editor"><div class="row top">
+        <label for="b"><span class="dot"></span>Revision</label>
+        <div class="inline"><span id="sizeB"></span><button id="openB">Open file</button><input hidden id="fileB" type="file" accept=".json,.txt,application/json"></div>
+      </div><textarea id="b" placeholder='[{"id": 1, "name": "Beta"}]' spellcheck="false" wrap="off"></textarea></div>
+    </section>
+    <form id="controls" class="row">
+      <label>Array path <input id="pointer" type="text" spellcheck="false" placeholder="Root array, or /data/items"></label>
+      <label>Match field <input id="key" type="text" value="id" spellcheck="false" placeholder="id"></label>
+      <button class="primary" type="submit" id="compare">Compare &nbsp; →</button>
+    </form>
+    <div id="error" role="alert" hidden></div>
+    <section id="results" hidden aria-label="Results">
+      <div class="row summary"><div class="inline"><h2>Record changes</h2><span id="matched"></span></div>
+        <input id="search" type="search" placeholder="Find ID, path or value…" aria-label="Search differences">
+      </div>
+      <div class="inline" id="filters"></div>
+      <div class="table">
+        <div class="fields"><span>Record ID</span><span>Field path</span><span>Baseline</span><span>Revision</span></div>
+        <div id="changes"></div>
+        <div class="row pager"><span id="range" aria-live="polite"></span><div class="inline"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+      </div>
+    </section>
+    <footer>Only the selected array is compared. Nested arrays use position. &nbsp; · &nbsp; UTF-8 JSON, up to 2 MiB per file.</footer>
+  </main>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>
